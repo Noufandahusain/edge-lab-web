@@ -1,0 +1,2 @@
+#!/bin/sh
+exec /usr/bin/sudo -n /usr/local/libexec/edge-lab-guest "$1" "${SSH_ORIGINAL_COMMAND:-}"

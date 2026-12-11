@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Visualisasi 3D dan pengujian langsung lab K3s dan KubeEdge di Proxmox.">
+  <title>Edge Lab • Proxmox</title>
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css?v=manual-pc2">
+  <script type="module" src="/app.js?v=pc4-manual"></script>
+</head>
+<body>
+  <header class="global">
+    <div class="wrap global-inner"><div class="brand"><img src="/mark.svg" alt=""><span>Edge<span class="brand-light">Lab</span></span><span class="brand-divider"></span><span class="brand-label">PROXMOX</span></div>
+    <div id="connection" class="connection"><i></i><span>Menghubungkan</span></div></div>
+  </header>
+  <main class="wrap">
+    <div class="page-header">
+      <div><h1 id="title">Arsitektur K3s</h1><p id="description">PC1 mengelola klaster K3s. PC1 dan PC2 dapat menjalankan replika dashboard Cold Storage.</p></div>
+      <nav class="modules" aria-label="Pilih modul">
+        <button type="button" id="pick-m1" data-module="m1" aria-pressed="true"><small>MODUL 01</small><strong>K3s</strong></button>
+        <button type="button" id="pick-m2" data-module="m2" aria-pressed="false"><small>MODUL 02</small><strong>KubeEdge</strong></button>
+      </nav>
+    </div>
+    <section class="overview" aria-label="Ringkasan klaster" id="overview">
+      <article class="stat"><span>Node Ready</span><strong>—</strong></article>
+      <article class="stat"><span>Pod dashboard</span><strong>—</strong></article>
+      <article class="stat"><span>API status</span><strong>—</strong></article>
+    </section>
+    <div class="workspace">
+      <section class="panel scene-panel">
+        <div class="scene-head"><div><h2>Topologi 3D</h2><p id="scene-caption">Deployment, Pod, dan Service dashboard Cold Storage</p></div><div class="scene-actions"><span class="protocol" id="protocol">K3s</span><button type="button" class="scene-reset" id="reset-demo" disabled>Reset Demo</button></div></div>
+        <section class="scene-story" id="scene-story" aria-label="Peristiwa pengujian pada arsitektur 3D" hidden>
+          <div class="story-top">
+            <div class="story-status"><i></i><span id="story-status"></span></div>
+            <button class="story-live" id="story-live" type="button" hidden>Kembali ke terbaru</button>
+          </div>
+          <div aria-live="polite" aria-atomic="true"><h3 id="story-step"></h3><p id="story-detail"></p></div>
+          <div class="story-trail" id="story-trail" aria-label="Tahap yang teramati"></div>
+        </section>
+        <div class="diagram-status" aria-label="Status Pod pada diagram">
+          <div class="pod-counts" id="pod-counts"></div>
+          <div class="pod-change" id="pod-change" hidden></div>
+        </div>
+        <div id="scene" class="scene" aria-label="Diagram arsitektur klaster 3D interaktif">
+          <div id="viewport"></div><div id="labels"></div>
+          <div class="scene-hint" id="scene-hint">Seret untuk putar · gulir untuk zoom</div>
+          <div class="camera-controls" id="camera-controls"><button type="button" id="zoom-out" aria-label="Perkecil" title="Perkecil">−</button><button type="button" id="zoom-in" aria-label="Perbesar" title="Perbesar">+</button><button type="button" id="reset-view" aria-label="Atur ulang kamera" title="Atur ulang kamera">⌖</button></div>
+        </div>
+        <div class="scene-foot"><div class="legend"><span><i></i>Telemetri</span><span><i></i>Pengelolaan</span><span class="legend-red"><i></i>Terputus / Terminating</span><span><i></i><b id="workload-legend">Pod dashboard</b></span><span class="legend-api"><i></i>Akses dashboard / API</span><span class="legend-proxy" id="proxy-legend"><i></i>Baca data sensor</span><span class="legend-gray"><i></i>Pod dihapus</span></div><nav class="arch-keys" id="architecture-keys" aria-label="Pilih komponen arsitektur"></nav><span id="selected">Klik komponen untuk melihat perannya.</span></div>
+      </section>
+      <aside class="side">
+        <section class="panel sensors-panel">
+          <header class="card-head"><div><h2>Telemetri sensor</h2><p id="sensor-source">Simulasi server</p></div><label class="toggle" title="Simulasi server"><input id="sim-toggle" type="checkbox" aria-label="Aktifkan simulasi server" checked><span></span></label></header>
+          <div id="sensors"></div>
+        </section>
+        <section class="panel tests-panel">
+          <header class="card-head"><div><h2>Pengujian klaster</h2><p id="test-note">Aksi dijalankan pada VM lab.</p></div></header>
+          <div id="tests" class="test-grid"></div>
+          <p class="notice" id="notice" role="status"></p>
+        </section>
+      </aside>
+    </div>
+    <section class="panel details">
+      <nav aria-label="Rincian lab" class="detail-tabs"><button type="button" data-detail="activity" aria-pressed="true">Aktivitas pengujian</button><button type="button" data-detail="workload" aria-pressed="false">Node &amp; workload</button></nav>
+      <div id="detail-body"></div>
+    </section>
+    <p class="footnote">Mode server mengirim data sintetis ke endpoint lab. <a id="wokwi-guide" href="https://docs.wokwi.com/wokwi-ci/cli-usage" target="_blank" rel="noreferrer">Dokumentasi Wokwi CLI</a></p>
+  </main>
+</body>
+</html>

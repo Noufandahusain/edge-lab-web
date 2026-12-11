@@ -1,0 +1,31 @@
+[Unit]
+Description=Dashboard privat Edge Lab Proxmox
+After=network-online.target tailscaled.service
+Wants=network-online.target tailscaled.service
+
+[Service]
+Type=simple
+User=edge-lab
+Group=edge-lab
+WorkingDirectory=/opt/edge-lab-web
+EnvironmentFile=/etc/edge-lab-web/dashboard.env
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3 /opt/edge-lab-web/server.py
+Restart=on-failure
+RestartSec=5s
+UMask=0077
+StateDirectory=edge-lab-web
+StateDirectoryMode=0700
+RuntimeDirectory=edge-lab-web
+RuntimeDirectoryMode=0700
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+
+[Install]
+WantedBy=multi-user.target
